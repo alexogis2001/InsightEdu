@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diplomados · Cuartiles, Metas y Agentes activos</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/cuartiles.css">
+<link rel="stylesheet" href="assets/css/metas.css">
+<link rel="stylesheet" href="assets/css/agentes.css">
+</head><body><div class="wrap">
+<div class="top">
+  <span class="brand">Diplomados · <span data-anio>2026</span></span>
+  <nav class="tabs" role="tablist" aria-label="Hojas">
+    <button role="tab" data-view="agentes" aria-selected="true">Agentes activos</button>
+    <button role="tab" data-view="cuartiles" aria-selected="false">Cuartiles</button>
+    <button role="tab" data-view="metas" aria-selected="false">Metas</button>
+  </nav>
+  <button class="theme" id="theme" type="button">Tema: auto</button>
+</div>
+
+<!-- ============ HOJA: AGENTES ACTIVOS ============ -->
+<section id="v-agentes">
+<header class="vh"><h1>Agentes activos</h1><p class="sub" id="ag-sub"></p></header>
+<div class="flt">
+  <input id="ag-q" type="search" placeholder="Buscar por nombre, nómina o correo" aria-label="Buscar agente">
+  <select id="ag-sup" aria-label="Supervisor"></select><select id="ag-lap" aria-label="LAP"></select>
+  <select id="ag-cq" aria-label="Cuartil"><option value="">Todos los cuartiles</option><option value="1">Q1</option><option value="2">Q2</option><option value="3">Q3</option><option value="4">Q4</option></select>
+  <select id="ag-st" aria-label="Estado de meta"><option value="">Todos los estados de meta</option><option value="ok">En ritmo</option><option value="r">En riesgo</option><option value="b">Bajo ritmo</option><option value="n">Sin meta</option></select>
+  <select id="ag-vac" aria-label="Vacaciones"><option value="">Todas las vacaciones</option><option value="hoy">Fuera en la fecha de referencia</option><option value="prox">Con ausencias por venir</option><option value="noa">Con días no autorizados</option><option value="sin">Sin días marcados</option></select>
+  <label>Fecha de referencia <input id="ag-ref" type="date"></label>
+  <button class="rs" id="ag-rst" type="button">Limpiar filtros</button>
+</div>
+<p class="note">Activo = aparece en Cuartiles del mes en curso y en Metas. Cuartiles usa su corte (<span id="ag-n-cu"></span>); la meta de las ventas del mes es la META BONO del archivo (el día de corte es el de la hoja Metas). Las vacaciones vienen de los archivos bimestrales cargados; “fecha de referencia” decide qué es “hoy”, “tomado” y “por venir”.</p>
+<section class="kp" id="ag-kp"></section>
+<div class="seg" id="ag-views" role="group" aria-label="Vista">
+  <button data-v="ficha" aria-pressed="true">Agentes</button><button data-v="cal" aria-pressed="false">Calendario de equipo</button><button data-v="vac" aria-pressed="false">Vacaciones <span data-anio>2026</span></button>
+</div>
+<div id="ag-p-ficha" class="pn"><h2>Todas las métricas por agente</h2><p class="hint">Haz clic en una fila para abrir la ficha completa (datos, cuartiles, metas y vacaciones). Encabezados ordenables.</p>
+  <div class="tw sc id"><table><thead><tr id="ag-th"></tr></thead><tbody id="ag-tb"></tbody></table></div></div>
+<div id="ag-p-cal" class="pn" hidden><div class="flt" style="justify-content:space-between"><h2 id="ag-cal-h" style="margin:0"></h2><label>Mes <select id="ag-mes"></select></label></div>
+  <p class="hint">Quién está fuera cada día. La fila inferior muestra cuántos agentes faltan. Contorno = fecha de referencia; gris = fin de semana.</p><div id="ag-cal-leg"></div>
+  <div class="tw sc"><table class="cal" id="ag-cal-t"></table></div></div>
+<div id="ag-p-vac" class="pn" hidden><h2>Días de vacaciones marcados por mes</h2><div class="cv"><canvas id="ag-c1"></canvas></div>
+  <h3>Detalle por agente</h3><div id="ag-vac-leg"></div><div class="tw sc id"><table id="ag-vac-t"></table></div>
+  <p class="hint">El CSV no conserva el color del calendario. El tipo se infiere de los resúmenes por supervisor del mismo archivo y queda “sin clasificar” cuando no es inequívoco (p. ej. diciembre, que aún no se clasifica).</p></div>
+<dialog id="ag-dlg"></dialog>
+</section>
+
+<!-- ============ HOJA: CUARTILES ============ -->
+<section id="v-cuartiles" hidden>
+<header class="vh"><h1>Cuartiles de diplomados <span data-anio>2026</span></h1><p class="sub" id="cu-sub"></p></header>
+<div class="flt">
+  <input id="cu-q" type="search" placeholder="Buscar por nombre o correo" aria-label="Buscar agente">
+  <select id="cu-mes" aria-label="Mes en análisis"></select><select id="cu-sup" aria-label="Supervisor"></select><select id="cu-lap" aria-label="LAP"></select>
+  <span id="cu-qc" class="flt" style="margin:0"></span>
+  <button class="rs" id="cu-rs" type="button">Limpiar filtros</button>
+</div>
+<section class="kp" id="cu-kpis"></section>
+<div class="g3">
+  <div class="pn"><h2>Cierre de cada mes por cuartil</h2><div class="cv"><canvas id="cu-c1"></canvas></div></div>
+  <div class="pn"><h2 id="cu-t2">Avance por semana</h2><div class="cv"><canvas id="cu-c2"></canvas></div></div>
+  <div class="pn"><h2>Ventas del grupo contra meta</h2><div class="cv"><canvas id="cu-c3"></canvas></div></div>
+</div>
+<div class="pn"><h2>Resumen del área: cómo cerró cada mes</h2><div class="tw"><table id="cu-ar" style="min-width:520px"></table></div><p class="hint" style="margin:8px 0 0">Cuenta a todos los agentes del área, sin filtros. <span id="cu-corte-nota"></span></p></div>
+<div class="pn"><h2 id="cu-tt">Agentes</h2>
+  <div class="tw sc"><table class="cu"><thead><tr id="cu-th"></tr></thead><tbody id="cu-tb"></tbody></table></div>
+  <p class="hint" style="margin:8px 0 0">Cuartiles según alcance acumulado: Q1 menos de 50%, Q2 51% a 70%, Q3 71% a 90%, Q4 más de 91%. El cierre de mes es la última semana registrada. Las gráficas respetan búsqueda, supervisor y LAP; la tabla y los indicadores respetan además el cuartil. Haz clic en una fila para ver su historial.</p></div>
+<dialog id="cu-dlg"></dialog>
+</section>
+
+<!-- ============ HOJA: METAS ============ -->
+<section id="v-metas" hidden>
+<header class="vh"><h1>Metas individuales de agentes</h1><p class="sub" id="me-sub"></p></header>
+<div class="flt"><input id="me-q" type="search" placeholder="Buscar por nombre o nómina" aria-label="Buscar agente"><select id="me-sup" aria-label="Supervisor"></select><select id="me-lap" aria-label="LAP"></select>
+  <select id="me-st" aria-label="Estado"><option value="">Todos los estados</option><option value="ok">En ritmo</option><option value="r">En riesgo</option><option value="b">Bajo ritmo</option><option value="n">Sin meta</option></select>
+  <select id="me-yr" aria-label="Periodo del histórico"><option value="">Todo el histórico</option></select></div>
+<div class="flt"><label>Meta basada en <select id="me-base"><option value="bono">Meta bono (archivo)</option><option value="p6">Promedio 6 meses</option><option value="p3">Promedio 3 meses</option><option value="p12">Promedio 12 meses</option><option value="q">Métrica Q del archivo</option></select></label>
+  <label>Ajuste <input id="me-adj" type="number" step="5" value="0" aria-label="Ajuste porcentual">%</label><label>Día del mes <input id="me-day" type="number" min="1" max="31" value="1"></label><button class="rs" id="me-rst" type="button">Limpiar filtros</button></div>
+<p class="note" id="me-note"></p><section class="kp" id="me-kp"></section>
+<div class="seg" id="me-views" role="group" aria-label="Vista"><button data-v="res" aria-pressed="true">Resumen</button><button data-v="mx" aria-pressed="false">Matriz mensual</button></div>
+<main id="me-res">
+  <div class="pn"><h2>Cierre mensual del equipo</h2><p class="hint" id="me-hint1"></p><div class="cv" style="height:300px"><canvas id="me-c1"></canvas></div></div>
+  <div class="g2"><div class="pn"><h2 id="me-t2">Avance de cada agente</h2><p class="hint">Línea punteada: avance esperado al día de corte. Haz clic en una barra para ver el historial.</p><div class="cv" id="me-c2w"><canvas id="me-c2"></canvas></div></div>
+    <div><div class="pn"><h2>Por supervisor</h2><div class="cv" style="height:250px"><canvas id="me-c3"></canvas></div></div><div class="pn"><h2>Estado de los agentes</h2><div class="cv" style="height:190px"><canvas id="me-c4"></canvas></div></div></div></div>
+  <div class="pn"><h2>Detalle por agente</h2><div class="tw"><table id="me-tb"></table></div></div>
+</main>
+<section id="me-mx" hidden><div class="pn"><h2>Resultado de cada mes por agente</h2><p class="hint" id="me-hint2"></p><div class="tw"><table class="mt" id="me-mt"></table></div></div></section>
+<dialog id="me-dg"><div id="me-dgc"></div></dialog>
+</section>
+
+<footer class="note" id="pie" style="margin-top:24px"></footer>
+</div>
+<script src="data/cuartiles.js"></script>
+<script src="data/metas.js"></script>
+<script src="data/vacaciones.js"></script>
+<script src="data/info.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/cuartiles.js"></script>
+<script src="assets/js/metas.js"></script>
+<script src="assets/js/agentes.js"></script>
+<script src="assets/js/app.js"></script>
+</body></html>
