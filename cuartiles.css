@@ -1,9 +1,0 @@
-/* Hoja Cuartiles */
-#v-cuartiles .wk{display:flex;gap:3px}
-#v-cuartiles .cur{outline:2px solid var(--ink);outline-offset:1px}
-#v-cuartiles .hm{display:flex;gap:2px}#v-cuartiles .hm i{width:15px;height:18px;border-radius:3px;border:1px dashed var(--ln)}
-#v-cuartiles .hm i[class^=q]{border:0}#v-cuartiles .hm i.pr{outline:1.5px dashed var(--ink);outline-offset:-1.5px}
-#v-cuartiles .bw{display:inline-block;width:70px;height:6px;background:var(--ln);border-radius:3px;vertical-align:middle;margin-right:6px;overflow:hidden}
-#v-cuartiles .bw i{display:block;height:100%;background:var(--pri)}
-#v-cuartiles .st{display:flex;flex-wrap:wrap;gap:16px;color:var(--mut);margin:6px 0 10px}#v-cuartiles .st b{color:var(--ink)}
-#v-cuartiles table.cu{min-width:900px}
