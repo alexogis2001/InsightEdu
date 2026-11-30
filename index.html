@@ -1,26 +1,46 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Diplomados · Cuartiles, Metas y Agentes activos</title>
+<title>Diplomados · Mi perfil, Cuartiles, Metas y Agentes activos</title>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/cuartiles.css">
 <link rel="stylesheet" href="assets/css/metas.css">
 <link rel="stylesheet" href="assets/css/agentes.css">
+<link rel="stylesheet" href="assets/css/perfil.css">
 </head><body><div class="wrap">
 <div class="top">
   <span class="brand">Diplomados · <span data-anio>2026</span></span>
   <nav class="tabs" role="tablist" aria-label="Hojas">
-    <button role="tab" data-view="agentes" aria-selected="true">Agentes activos</button>
+    <button role="tab" data-view="perfil" aria-selected="true">Mi perfil</button>
+    <button role="tab" data-view="agentes" aria-selected="false">Agentes activos</button>
     <button role="tab" data-view="cuartiles" aria-selected="false">Cuartiles</button>
     <button role="tab" data-view="metas" aria-selected="false">Metas</button>
   </nav>
   <button class="theme" id="theme" type="button">Tema: auto</button>
 </div>
 
+<!-- ============ HOJA: MI PERFIL ============ -->
+<section id="v-perfil">
+<header class="vh"><h1>Mi perfil</h1><p class="sub">Tus números, tu meta y qué hacer para alcanzarla.</p></header>
+<div class="flt"><label>Agente <select id="pf-sel" aria-label="Agente"></select></label></div>
+<div class="pn" id="pf-hero"></div>
+<section class="kp" id="pf-kp"></section>
+<div id="pf-bd">
+<div class="pn"><h2>Mi camino a la meta bono</h2><div id="pf-goal"></div></div>
+<div class="g3">
+  <div class="pn"><h2>Mis ventas en la semana vs. meta Q</h2><div class="cv"><canvas id="pf-c1"></canvas></div></div>
+  <div class="pn"><h2>Mis últimos meses</h2><div class="cv"><canvas id="pf-c2"></canvas></div></div>
+  <div class="pn"><h2>Mi cuartil mes a mes</h2><div class="cv"><canvas id="pf-c3"></canvas></div></div>
+</div>
+<div class="pn"><h2>Recomendaciones para ti</h2><p class="hint">Calculadas con tus números; úsalas como punto de partida y habla con tu supervisor.</p><div class="rcg" id="pf-rec"></div></div>
+<div class="g2"><div class="pn"><h2>Para reflexionar</h2><ol class="rf" id="pf-ref"></ol></div><div class="pn"><h2>Mis vacaciones</h2><div id="pf-vac"></div></div></div>
+</div>
+</section>
+
 <!-- ============ HOJA: AGENTES ACTIVOS ============ -->
-<section id="v-agentes">
+<section id="v-agentes" hidden>
 <header class="vh"><h1>Agentes activos</h1><p class="sub" id="ag-sub"></p></header>
 <div class="flt">
   <input id="ag-q" type="search" placeholder="Buscar por nombre, nómina o correo" aria-label="Buscar agente">
@@ -99,5 +119,6 @@
 <script src="assets/js/cuartiles.js"></script>
 <script src="assets/js/metas.js"></script>
 <script src="assets/js/agentes.js"></script>
+<script src="assets/js/perfil.js"></script>
 <script src="assets/js/app.js"></script>
 </body></html>
