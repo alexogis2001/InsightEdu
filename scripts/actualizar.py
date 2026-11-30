@@ -5,7 +5,7 @@ Uso:  python3 scripts/actualizar.py [--corte AAAA-MM-DD]
 import datetime, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comun import *
-import build_metas, build_cuartiles, build_vacaciones
+import build_metas, build_cuartiles, build_vacaciones, build_usuarios
 
 
 def main():
@@ -19,6 +19,7 @@ def main():
         build_metas.main(rep, cfg)          # primero: aporta supervisor/LAP y la lista de agentes
         build_cuartiles.main(rep, cfg)
         build_vacaciones.main(rep, cfg)
+        build_usuarios.main(rep, cfg)
     except ErrorDatos as e:
         print('\n✗ NO SE ACTUALIZÓ: %s\n  Los datos anteriores del sitio no se tocaron en el paso que falló. Corrige y vuelve a ejecutar.' % e)
         return 1

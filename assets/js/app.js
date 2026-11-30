@@ -1,10 +1,11 @@
 /* Pestañas (hojas) + tema. Cada hoja se dibuja al mostrarse para que Chart.js mida bien. */
 (() => {
-  const views = { cuartiles: Cuartiles, metas: Metas, agentes: Agentes };
+  const views = { perfil: Perfil, cuartiles: Cuartiles, metas: Metas, agentes: Agentes };
   const tabs = [...document.querySelectorAll('.tabs button')];
+  Object.keys(views).forEach(k => { if (window.AUTH && !AUTH.can(k)) delete views[k]; });
   let active = null;
   function show(name, push = true) {
-    if (!views[name]) name = 'agentes';
+    if (!views[name] || (window.AUTH && !AUTH.can(name))) name = 'perfil';
     active = name;
     tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.view === name));
     Object.keys(views).forEach(k => { document.getElementById('v-' + k).hidden = k !== name; });
@@ -27,5 +28,5 @@
     const av = (I.avisos || []).map(a => `<li>${UI.E(a)}</li>`).join('');
     pie.innerHTML = `Datos generados el ${UI.E(I.generado)} · fecha de corte ${UI.E(I.corte)}.${av ? ` <details><summary>${I.avisos.length} aviso(s) de la última actualización</summary><ul>${av}</ul></details>` : ' Sin avisos.'}`;
   }
-  show(location.hash.slice(1) || 'agentes', false);
+  show(location.hash.slice(1) || 'perfil', false);
 })();
