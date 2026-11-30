@@ -1,7 +1,0 @@
-USUARIOS DEL SITIO
-- PERSONAL.csv: supervisores y coordinador (nombre tal como viene en Metas, correo, rol). Agrega o quita filas aquí.
-- Los agentes se crean solos desde la hoja de Metas (usuario = su correo).
-- Contraseña = nombre + primer apellido, en minúsculas y sin acentos, + 3 números al azar (ej. taniadorantes482).
-- CREDENCIALES.csv (se genera solo) guarda las contraseñas en claro para que puedas entregarlas. NO lo subas al hosting
-  ni lo compartas; el sitio solo recibe una versión cifrada (data/usuarios.js).
-- Para cambiar una contraseña: edítala en CREDENCIALES.csv y corre ACTUALIZAR_DATOS. Para regenerarla, borra su fila.
