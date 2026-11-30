@@ -1,4 +1,0 @@
-/* Hoja Metas */
-.sp{width:72px;height:22px;color:var(--pri);display:block}
-.mt th{cursor:default}.mt td{text-align:center;padding:5px 7px;font-size:12px}.mt th:first-child,.mt td:first-child{position:sticky;left:0;background:var(--pn);text-align:left;z-index:1}
-.h3{background:color-mix(in srgb,var(--ok) 24%,transparent)}.h2{background:color-mix(in srgb,var(--wr) 24%,transparent)}.h1{background:color-mix(in srgb,var(--bd) 20%,transparent)}
