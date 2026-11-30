@@ -1,6 +1,0 @@
-/* Hoja Mi perfil */
-.pgb{position:relative;height:16px;background:var(--ln);border-radius:99px;overflow:visible}.pgb i{display:block;height:100%;background:var(--pri);border-radius:99px}
-.pgb u{position:absolute;top:-4px;width:2px;height:24px;background:var(--ink);text-decoration:none}
-.pfc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.pfc div{border:1px solid var(--ln);border-radius:10px;padding:10px 12px}.pfc span{display:block;font-size:12px;color:var(--mut)}.pfc b{font:700 22px var(--fh)}
-.rcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.rc{border:1px solid var(--ln);border-left:4px solid var(--pri);border-radius:10px;padding:10px 14px}.rc h3{margin:0 0 4px}.rc p{margin:0}
-.rf{margin:0;padding-left:20px}.rf li{margin:0 0 8px}
