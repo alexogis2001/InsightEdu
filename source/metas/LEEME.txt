@@ -1,0 +1,5 @@
+METAS  ->  archivo fijo: METAS_ACTUAL.csv  (pestaña "META INDIVIDUAL DIPLOMADOS").
+
+- Este archivo trae TODO el historial (enero 2024 en adelante) y el mes en curso, así que cada vez reemplaza por completo a los datos de metas.
+- Cada actualización: reemplaza METAS_ACTUAL.csv. No dejes otros CSV aquí.
+- Cuando empiece un mes nuevo, la hoja agrega su columna al final y el sitio la detecta sola.

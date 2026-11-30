@@ -1,0 +1,8 @@
+VACACIONES  ->  un archivo fijo por bimestre (reemplázalo al actualizar):
+  VACACIONES_01_ENE-FEB.csv, VACACIONES_02_MAR-ABR.csv, VACACIONES_03_MAY-JUN.csv,
+  VACACIONES_04_JUL-AGO.csv, VACACIONES_05_SEP-OCT.csv, VACACIONES_06_NOV-DIC.csv
+
+- NO borres los de bimestres anteriores: el calendario del año se arma leyendo todos los archivos de esta carpeta.
+- El periodo se lee del contenido del archivo (nombres de mes en la fila 7). Para actualizar un bimestre, reemplaza su archivo fijo.
+- El CSV no conserva los colores del calendario: cada "1" es un día marcado. El tipo (autorizada, no autorizada…) solo se
+  deduce cuando los resúmenes por supervisor del mismo archivo lo hacen inequívoco.
