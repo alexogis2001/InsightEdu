@@ -97,9 +97,9 @@ window.Cuartiles = (() => {
   function histTable(p, ss) {
     return `<div class="tw" style="max-height:300px;margin-top:10px"><table style="min-width:560px"><thead><tr><th>Mes</th><th>Semanas</th><th class="n">Ventas</th><th class="n">Meta</th><th>Alcance</th><th>Cuartil</th></tr></thead><tbody>${MF.map((f, i) => i).reverse().filter(i => ss[i]).map(i => { const s = ss[i]; return `<tr><td>${MF[i]}${i === CUR ? ' (en curso)' : ''}</td><td>${wk(p, i)}</td><td class="n">${s.v}</td><td class="n">${s.meta}</td><td>${pc(s.a)}</td><td>${qb(s.q)}</td></tr>`; }).join('')}</tbody></table></div>`;
   }
-  function trendChart(id, ss) {
-    const th = v => ({ label: v + '%', data: MS.map(() => v), borderColor: css('--ln'), borderDash: [4, 4], pointRadius: 0, borderWidth: 1 });
-    chart(id, { type: 'line', data: { labels: MS, datasets: [{ label: 'Alcance de cierre', data: ss.map(s => s ? s.a : null), borderColor: css('--pri'), pointRadius: 5, pointBackgroundColor: ss.map(s => s ? css('--q' + s.q) : 'transparent'), tension: .2, spanGaps: false }, th(50), th(70), th(90)] }, options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { callback: v => v + '%' } } } } });
+  function trendChart(id, ss, cl = {}) {
+    const th = v => ({ label: v + '%', data: MS.map(() => v), borderColor: (cl.th && cl.th[v]) || css('--ln'), borderDash: [4, 4], pointRadius: 0, borderWidth: cl.th ? 2 : 1 });
+    chart(id, { type: 'line', data: { labels: MS, datasets: [{ label: 'Alcance de cierre', data: ss.map(s => s ? s.a : null), borderColor: cl.line || css('--pri'), pointRadius: 5, pointBackgroundColor: ss.map(s => s ? css('--q' + s.q) : 'transparent'), tension: .2, spanGaps: false }, th(50), th(70), th(90)] }, options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { callback: v => v + '%' } } } } });
   }
   function openP(e) {
     const p = P.find(x => x.e === e), z = personStats(p), d = g('dlg');

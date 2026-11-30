@@ -10,7 +10,9 @@ window.Perfil = (() => {
   let saved = null; try { saved = localStorage.getItem('dip-perfil'); } catch (e) { /* sin almacenamiento */ }
   const U = window.AUTH && AUTH.user, SOLO = !!U && U.r === 'a';   // un agente solo ve su propio perfil
   const S = { id: SOLO ? U.id : [par, saved].find(x => x && R.some(a => a.id === x)) || (R[0] && R[0].id) };
-  const TH = [[51, 2], [71, 3], [91, 4]];                    // alcance mínimo para entrar a Q2, Q3 y Q4
+  const TH = [[51, 2], [71, 3], [91, 4]];
+  const VIVO = { verde: '#10B981', azul: '#2B55E6', violeta: '#8B5CF6', naranja: '#F97316', rosa: '#EC4899', ambar: '#F59E0B', cielo: '#0EA5E9', falta: '#FDBA74' };
+  const TENDENCIA = { line: VIVO.violeta, th: { 50: VIVO.ambar, 70: VIVO.cielo, 90: VIVO.verde } };                    // alcance mínimo para entrar a Q2, Q3 y Q4
 
   function datos(a) {
     const m = me.enrich(a.m, 'bono', 0), s = cu.st(a.c, cu.CUR), v = Agentes.api.vstats(a), z = cu.personStats(a.c);
@@ -52,12 +54,12 @@ window.Perfil = (() => {
     g('goal').innerHTML = bono ? `<div class="gz"><div class="gg"><canvas id="pf-c0"></canvas><b>${me.pc(pct)}<small>de tu meta</small></b></div><div><div class="pgb"><i style="width:${Math.min(100, pct * 100)}%"></i><u style="left:${Math.min(99, d.day / me.D.dias_mes * 100)}%" title="Avance esperado hoy"></u></div>
 <p class="hint" style="margin:6px 0 0">La marca vertical es dónde deberías ir hoy (día ${d.day} de ${me.D.dias_mes}) para llegar a la meta al ritmo parejo.</p>
 <div class="chips pfc"><div><span>Faltan</span><b>${f(d.faltan)}</b></div><div><span>Días restantes</span><b>${d.rest}</b></div><div><span>Necesitas por ${d.un}</span><b>${f(d.need)}</b></div><div><span>Llevas por ${d.un}</span><b>${f(d.rate)}</b></div>${team.length ? `<div><span>Avance prom. de tu equipo</span><b>${me.pc(avg(team))}</b></div>` : ''}</div></div></div>` : '<p class="hint">Sin meta bono.</p>';
-    if (bono) chart('pf-c0', { type: 'doughnut', data: { labels: ['Vendido', 'Falta'], datasets: [{ data: [Math.min(m.nov, bono), d.faltan], backgroundColor: [pct >= 1 ? '#2e9e6b' : css('--pri'), css('--ln')], borderWidth: 0 }] }, options: { cutout: '78%', plugins: { legend: { display: false } } } });
+    if (bono) chart('pf-c0', { type: 'doughnut', data: { labels: ['Vendido', 'Falta'], datasets: [{ data: [Math.min(m.nov, bono), d.faltan], backgroundColor: [pct >= 1 ? VIVO.verde : VIVO.azul, VIVO.falta], borderWidth: 0, borderRadius: 8, spacing: 3 }] }, options: { cutout: '78%', plugins: { legend: { display: false } } } });
     const w = a.c.m[cu.CUR];
     if (w) { const n = s ? s.i + 1 : 0, ix = [...Array(n)].map((_, i) => i);
-      chart('pf-c1', { type: 'line', data: { labels: ix.map(i => 'Sem ' + (i + 1)), datasets: [{ label: 'Mis ventas acumuladas', data: ix.map(i => w.w[i][1]), borderColor: css('--pri'), backgroundColor: css('--pri') + '33', fill: true, borderWidth: 3, pointRadius: 5, tension: .35 }, { label: 'Meta Q acumulada', data: ix.map(i => w.w[i][0]), borderColor: css('--ink'), borderDash: [6, 4], pointRadius: 0 }] }, options: { scales: { y: { beginAtZero: true } } } }); }
+      chart('pf-c1', { type: 'line', data: { labels: ix.map(i => 'Sem ' + (i + 1)), datasets: [{ label: 'Mis ventas acumuladas', data: ix.map(i => w.w[i][1]), borderColor: VIVO.azul, backgroundColor: VIVO.azul + '26', pointBackgroundColor: VIVO.azul, fill: true, borderWidth: 3, pointRadius: 5, tension: .35 }, { label: 'Meta Q acumulada', data: ix.map(i => w.w[i][0]), borderColor: VIVO.naranja, borderDash: [6, 4], borderWidth: 2, pointRadius: 0 }] }, options: { scales: { y: { beginAtZero: true } } } }); }
     const hv = (m.v || []).slice(-6), hl = (me.LB || []).slice(-6);
-    chart('pf-c2', { type: 'bar', data: { labels: hl, datasets: [{ label: 'Ventas', data: hv, borderRadius: 8, backgroundColor: hv.map(x => x != null && bono && x >= bono ? '#2e9e6b' : css('--pri')) }, ...(bono ? [{ type: 'line', label: 'Meta bono', data: hv.map(() => bono), borderColor: '#d9534f', borderDash: [6, 4], pointRadius: 0 }] : [])] }, options: { scales: { y: { beginAtZero: true } } } }); cu.trendChart('pf-c3', d.z.ss);
+    chart('pf-c2', { type: 'bar', data: { labels: hl, datasets: [{ label: 'Ventas', data: hv, borderRadius: 8, backgroundColor: hv.map(x => x != null && bono && x >= bono ? VIVO.verde : VIVO.violeta) }, ...(bono ? [{ type: 'line', label: 'Meta bono', data: hv.map(() => bono), borderColor: VIVO.rosa, borderDash: [6, 4], borderWidth: 2, pointRadius: 0 }] : [])] }, options: { scales: { y: { beginAtZero: true } } } }); cu.trendChart('pf-c3', d.z.ss, TENDENCIA);
     g('rec').innerHTML = recs(d).map(([i, t, x, c]) => `<div class="rc ${c}"><i>${i}</i><div><h3>${E(t)}</h3><p>${E(x)}</p></div></div>`).join('');
     Seg.render(g('seg'), a, { v: m.nov, p: pct, q: s && s.q });
     g('ref').innerHTML = [`¿Qué hice distinto en ${m.bi != null && me.LB && me.LB[m.bi] ? String(me.LB[m.bi]).toLowerCase() : 'mi mejor mes'}, cuando tuve mi mejor resultado (${f(m.best)})? ¿Puedo repetirlo?`,
