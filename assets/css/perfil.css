@@ -1,0 +1,120 @@
+/* Hoja Mi perfil */
+.pgb{position:relative;height:16px;background:var(--ln);border-radius:99px;overflow:visible}.pgb i{display:block;height:100%;background:linear-gradient(90deg,#2B55E6,#8B5CF6,#EC4899);border-radius:99px}
+.pgb u{position:absolute;top:-4px;width:2px;height:24px;background:var(--ink);text-decoration:none}
+.pfc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.pfc div{border:1px solid var(--ln);border-radius:10px;padding:10px 12px}.pfc span{display:block;font-size:12px;color:var(--mut)}.pfc b{font:700 22px var(--fh)}
+.rcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.rc{border:1px solid var(--ln);border-left:4px solid var(--pri);border-radius:10px;padding:10px 14px}.rc h3{margin:0 0 4px}.rc p{margin:0}
+.rf{margin:0;padding-left:20px}.rf li{margin:0 0 8px}
+/* Gráficas y seguimiento */
+.gz{display:grid;grid-template-columns:minmax(180px,240px) 1fr;gap:18px;align-items:center}@media(max-width:640px){.gz{grid-template-columns:1fr}}
+.gg{position:relative;height:210px}.gg b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 34px var(--fh)}.gg b small{font:500 12px var(--fb,inherit);color:var(--mut)}
+.rc{display:flex;gap:12px;align-items:flex-start}.rc i{font-style:normal;font-size:26px;line-height:1}.rc.g{border-left-color:#2e9e6b}.rc.y{border-left-color:#e8a33d}.rc.r{border-left-color:#d9534f}.rc h3{font-size:15px}
+.sg-f{display:grid;gap:8px;margin-bottom:14px}.sg-f textarea{min-height:70px;padding:8px;border:1px solid var(--ln);border-radius:10px;font:inherit;background:transparent;color:inherit}
+.sg{border:1px solid var(--ln);border-radius:10px;padding:10px 14px;margin:0 0 8px}.sg.fb{border-left:4px solid #e8a33d}.sg.reco{border-left:4px solid var(--pri)}.sg p{margin:6px 0}.sg small{margin-left:8px;color:var(--mut)}.sg em{font-style:normal;font-size:13px;color:var(--mut)}.sg em.okk{color:#2e9e6b}
+.tag{background:var(--ln);border-radius:99px;padding:1px 9px;font-size:12px;margin-left:6px}.nb{background:#d9534f;color:#fff;border-radius:99px;padding:0 7px;font-size:12px;margin-left:4px}
+
+/* Mi perfil · estilo red social */
+.sn-wrap{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.sn-wrap{grid-template-columns:1fr}}
+.sn-side{display:grid;gap:14px;position:sticky;top:12px}
+@media(max-width:900px){.sn-side{position:static}}
+.sn-feed{display:grid;gap:14px;min-width:0}
+.sn-card{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:16px;min-width:0;box-shadow:0 1px 2px rgba(20,28,51,.04)}
+.sn-h{font:700 16px var(--fh);margin:0 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sn-cnt{font:500 13px var(--fg);color:var(--mut)}
+.sn-profile{padding:0 16px 16px}
+.sn-cover{height:104px;margin:0 -16px;background:linear-gradient(135deg,#2B55E6,#8B5CF6 55%,#EC4899);border-radius:16px 16px 0 0}
+.sn-hd{margin-top:-40px}
+.sn-av{width:80px;height:80px;border-radius:50%;border:4px solid var(--pn);display:grid;place-items:center;color:#fff;font:700 26px var(--fh);flex:none;box-shadow:0 4px 12px rgba(20,28,51,.18)}
+.sn-who{min-width:0;margin-top:12px}
+.sn-who h2{font:700 20px var(--fh);margin:0;overflow-wrap:anywhere}
+.sn-role{color:var(--mut);margin:2px 0 0;font-size:13px}
+.sn-pills{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.sn-info{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.sn-info li{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px solid var(--ln);padding-bottom:8px}
+.sn-info li:last-child{border-bottom:0;padding-bottom:0}
+.sn-info span{color:var(--mut)}
+.sn-info b{text-align:right}
+.sn-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.sn-bd{border:1px dashed var(--ln);border-radius:12px;padding:10px;font-size:12px;color:var(--mut);opacity:.6;display:grid;gap:4px;justify-items:start}
+.sn-bd.on{opacity:1;color:var(--ink);border:1px solid #F59E0B88;background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(236,72,153,.12))}
+.sn-bd i{font-style:normal;font-size:22px;line-height:1}
+.sn-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.sn-stats>div{background:linear-gradient(160deg,var(--pn),color-mix(in srgb,var(--pri) 6%,var(--pn)));border:1px solid var(--ln);border-radius:14px;padding:12px 14px;min-width:0}
+.sn-stats span{display:block;font-size:12px;color:var(--mut)}
+.sn-stats b{font:700 24px var(--fh);display:block;margin:2px 0}
+.sn-stats small{color:var(--mut);font-size:12px}
+.sn-post{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--ln);border-left:4px solid var(--pri);border-radius:12px;margin-bottom:10px}
+.sn-post:last-child{margin-bottom:0}
+.sn-post.g{border-left-color:#10B981}.sn-post.y{border-left-color:#F59E0B}.sn-post.r{border-left-color:#F43F5E}
+.sn-pav{font-size:24px;line-height:1;flex:none}
+.sn-pb{min-width:0}
+.sn-pm b{font:600 15px var(--fh)}
+.sn-pm span{display:block;font-size:12px;color:var(--mut)}
+.sn-post p{margin:4px 0 0}
+.sn-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.sn-charts h3{margin:0 0 6px}
+.sn-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.sn-two{grid-template-columns:1fr}}
+
+/* Mi perfil · encabezado grande, fotos y vacaciones */
+.sn-wrap{grid-template-columns:360px minmax(0,1fr)}
+.sn-cover{height:200px;margin:0 -16px;background:linear-gradient(135deg,#2B55E6,#8B5CF6 55%,#EC4899);border-radius:16px 16px 0 0;background-size:cover;background-position:center;position:relative}
+.sn-hd{margin-top:-68px}
+.sn-av{position:relative;width:136px;height:136px;border-radius:50%;border:5px solid var(--pn);display:grid;place-items:center;color:#fff;font:700 46px var(--fh);flex:none;box-shadow:0 6px 18px rgba(20,28,51,.22);background-size:cover;background-position:center}
+.sn-who{margin-top:12px;min-width:0}
+.sn-who h2{font:700 28px/1.15 var(--fh);margin:0;overflow-wrap:anywhere}
+.sn-role{color:var(--mut);margin:6px 0 0;font-size:16px}
+.sn-pills{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.sn-pills .pl{font-size:15px;padding:6px 14px}
+.sn-edit{position:absolute;cursor:pointer;background:rgba(20,28,51,.78);color:#fff;border-radius:99px;font-size:13px;font-weight:600;padding:6px 12px;white-space:nowrap;line-height:1.2}
+.sn-edit input{display:none}
+.sn-edit-c{right:14px;bottom:14px}
+.sn-edit-p{right:-2px;bottom:4px;width:36px;height:36px;padding:0;display:grid;place-items:center;font-size:16px}
+.sn-x{position:absolute;top:12px;right:14px;border:0;cursor:pointer;background:rgba(20,28,51,.6);color:#fff;border-radius:99px;font-size:12px;padding:5px 10px}
+.sn-info li span{font-size:15px}
+.sn-info li b{font-size:15px}
+.sn-vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:6px}
+.sn-vs>div{border:1px solid var(--ln);border-radius:12px;padding:10px 12px;background:linear-gradient(160deg,var(--pn),color-mix(in srgb,var(--pri) 6%,var(--pn)))}
+.sn-vs span{display:block;font-size:12px;color:var(--mut)}
+.sn-vs b{font:700 22px var(--fh)}
+.sn-card h3{font:600 14px var(--fh);margin:16px 0 8px}
+.sn-bars{display:grid;gap:8px}
+.sn-bars>div{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;font-size:14px}
+.sn-bars i{display:block;height:12px;background:var(--ln);border-radius:99px;overflow:hidden}
+.sn-bars u{display:block;height:100%;background:linear-gradient(90deg,#2B55E6,#8B5CF6);border-radius:99px}
+.sn-bars b{text-align:right}
+.sn-tips{display:flex;flex-wrap:wrap;gap:8px}
+.sn-tip{border:1px solid var(--ln);border-radius:99px;padding:5px 12px;font-size:13px;background:var(--pn)}
+.sn-rg{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sn-rg li{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font-size:14px}
+.sg-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.sg-chip{border:1px solid var(--ln);background:var(--pn);color:var(--ink);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer}
+.sg-chip.on{background:linear-gradient(90deg,#2B55E6,#8B5CF6);color:#fff;border-color:transparent}
+.sn-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.sn-tbl th,.sn-tbl td{padding:9px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+.sn-tbl th{font-size:12px;color:var(--mut);font-weight:600;white-space:nowrap}
+.sn-tbl .n{text-align:right}
+@media(max-width:900px){.sn-hd{margin-top:-58px}.sn-av{width:112px;height:112px}.sn-cover{height:150px}.sn-bars>div{grid-template-columns:110px 1fr 36px}}
+
+/* Mi perfil · encabezado a ancho completo (estilo red social) */
+.wrap:has(#v-perfil:not([hidden])){max-width:none}
+.sn-top{background:var(--pn);border:1px solid var(--ln);border-radius:16px;overflow:hidden;margin-bottom:16px;box-shadow:0 1px 2px rgba(20,28,51,.04)}
+.sn-top .sn-cover{height:340px;margin:0;border-radius:0}
+.sn-top .sn-hd{display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap;padding:0 32px;margin-top:-100px}
+.sn-top .sn-av{width:188px;height:188px;font-size:64px;border-width:6px}
+.sn-top .sn-who{margin:0 0 22px;flex:1 1 320px}
+.sn-top .sn-who h2{font-size:38px}
+.sn-top .sn-role{font-size:17px;margin-top:4px}
+.sn-top .sn-pills{margin-top:14px}
+.sn-top .sn-edit-p{width:44px;height:44px;font-size:18px;right:2px;bottom:6px}
+.sn-tabs{display:flex;gap:4px;padding:0 24px;border-top:1px solid var(--ln);overflow-x:auto;margin-top:6px}
+.sn-tab{border:0;background:none;color:var(--mut);font:600 15px var(--fg);padding:14px 16px;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+.sn-tab:hover{color:var(--ink)}
+.sn-tab:focus-visible{outline:2px solid var(--pri);outline-offset:-2px;border-radius:6px}
+.sn-wrap{grid-template-columns:340px minmax(0,1fr)}
+.sn-side{top:12px}
+@media(max-width:900px){.sn-wrap{grid-template-columns:1fr}.sn-top .sn-cover{height:200px}.sn-top .sn-hd{margin-top:-64px;padding:0 18px;gap:16px}.sn-top .sn-av{width:124px;height:124px;font-size:44px}.sn-top .sn-who h2{font-size:26px}.sn-tabs{padding:0 10px}}
+/* nombre y datos debajo de la portada, a la derecha de la foto */
+.sn-top .sn-hd{align-items:flex-start}
+.sn-top .sn-who{margin:116px 0 22px}
+@media(max-width:900px){.sn-top .sn-who{margin:80px 0 16px}}
