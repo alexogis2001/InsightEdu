@@ -1,6 +1,0 @@
-CUARTILES  ->  archivo fijo: CUARTILES_ACTUAL.csv  (pestaña del mes en curso de "CUARTILES - GERENCIA 2026").
-
-- Cada actualización: reemplaza CUARTILES_ACTUAL.csv por el nuevo. Los meses anteriores ya están guardados
-  en data/json/cuartiles.json y se conservan.
-- El mes se lee de la celda A1 de la pestaña (NOVIEMBRE, DICIEMBRE…); el nombre del archivo no importa.
-- Opcional: un archivo cuyo nombre empiece con CONTROL_DE_CUARTILES para traer supervisor y LAP. Si no está, se toman del CSV de metas.
