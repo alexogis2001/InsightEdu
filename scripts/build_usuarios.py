@@ -36,8 +36,10 @@ def main(rep, cfg):
     ruta_p = RUTA('source', 'usuarios', 'PERSONAL.csv')
     if os.path.exists(ruta_p):
         for f in csv.DictReader(open(ruta_p, encoding='utf-8-sig')):
-            r0 = f['rol'].strip().lower(); rol = 'c' if r0.startswith('coord') else 'g' if r0.startswith('ger') else 'x' if r0.startswith('admin') else 's'
-            gente.append((f['correo'].strip().lower(), f['nombre'].strip(), rol, {'sup': f['nombre'].strip().upper()} if rol == 's' else {}))
+            r0 = f['rol'].strip().lower(); rol = 'c' if r0.startswith('coord') else 'g' if r0.startswith('ger') else 'd' if r0.startswith('dir') else 'x' if r0.startswith('admin') else 's'
+            extra = {'sup': f['nombre'].strip().upper()} if rol == 's' else {}
+            if (f.get('nomina') or '').strip(): extra['id'] = f['nomina'].strip()
+            gente.append((f['correo'].strip().lower(), f['nombre'].strip(), rol, extra))
             if (f.get('contrasena') or '').strip(): fijas[f['correo'].strip().lower()] = f['contrasena'].strip()
     ruta_c = RUTA('source', 'usuarios', 'CREDENCIALES.csv')
     claves = {}
@@ -50,8 +52,8 @@ def main(rep, cfg):
             claves[correo] = base_clave(nombre) + str(100 + secrets.randbelow(900)); nuevos += 1
         sal = secrets.token_hex(8)
         usuarios.append(dict(u=correo, r=rol, n=nombre, s=sal, h=cifra(sal, claves[correo]), **extra))
-        filas.append((correo, nombre, {'a': 'agente', 's': 'supervisor', 'c': 'coordinador', 'g': 'gerente', 'x': 'admin'}[rol], claves[correo]))
+        filas.append((correo, nombre, {'a': 'agente', 's': 'supervisor', 'c': 'coordinador', 'g': 'gerente', 'd': 'director', 'x': 'admin'}[rol], claves[correo]))
     with open(ruta_c, 'w', encoding='utf-8-sig', newline='') as fh:
-        w = csv.writer(fh); w.writerow(['correo', 'nombre', 'rol', 'contrasena']); w.writerows(sorted(filas, key=lambda x: ({'admin': 0, 'gerente': 1, 'coordinador': 2, 'supervisor': 3, 'agente': 4}[x[2]], x[1])))
+        w = csv.writer(fh); w.writerow(['correo', 'nombre', 'rol', 'contrasena']); w.writerows(sorted(filas, key=lambda x: ({'admin': 0, 'director': 1, 'gerente': 2, 'coordinador': 3, 'supervisor': 4, 'agente': 5}[x[2]], x[1])))
     escribir_js('DATA_USUARIOS', {'n': N, 'u': usuarios}, RUTA('data', 'usuarios.js'), 'scripts/build_usuarios.py')
     rep.ok('Usuarios: %d (%d nuevos). Contraseñas en source/usuarios/CREDENCIALES.csv (no publicar).' % (len(usuarios), nuevos))

@@ -3,7 +3,7 @@
 window.Seg = (() => {
   const { E, css, chart } = UI, K = 'dip-seg', U = AUTH.user, LEAD = U.r !== 'a', MS = 'es-MX';
   const AP = ['Meta bono', 'Cuartil', 'Constancia', 'Planeación', 'Asistencia', 'General'];
-  const RL = { a: 'Agente', s: 'Supervisor', c: 'Coordinador', g: 'Gerente', x: 'Admin' };
+  const RL = { a: 'Agente', s: 'Supervisor', c: 'Coordinador', g: 'Gerente', d: 'Director', x: 'Admin' };
   let mem = [];
   let apSel = AP[0];                       // apartado elegido en los botones
   const load = () => { try { return JSON.parse(localStorage.getItem(K)) || mem; } catch (e) { return mem; } };

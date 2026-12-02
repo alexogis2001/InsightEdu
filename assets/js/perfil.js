@@ -60,6 +60,9 @@ window.Perfil = (() => {
       ['🚀', 'Mejor mes del historial', !!m.best && m.nov > 0 && m.nov >= m.best]
     ];
   }
+  const LAPS = { 1: 'menos de 30 días laborando', 2: 'de 30 a 60 días laborando', 3: 'de 60 a 90 días laborando', 4: 'más de 90 días laborando' };
+  const lapN = lap => { const n = (String(lap || '').match(/\d/) || [])[0]; return LAPS[n] ? n : ''; };
+  const lapTxt = lap => lapN(lap) ? ` <span class="sn-lapx">· ${LAPS[lapN(lap)]}</span>` : '';
   const rangeTxt = r => r[0] === r[1] ? fd(r[0]) : `${fd(r[0])} al ${fd(r[1])}`;
 
   function vacHTML(v) {
@@ -100,10 +103,9 @@ ${rg ? `<ul class="sn-rg">${rg}</ul>` : '<p class="hint">Sin ausencias registrad
   </div>
   <div class="sn-who">
     <h2>${E(a.name)}</h2>
-    <p class="sn-role">${E(a.lap || '—')}</p>
+    <p class="sn-role">${E(a.lap || '—')}${lapTxt(a.lap)}</p>
     <p class="sn-role">Equipo ${E(a.sup || '—')}</p>
     <p class="sn-role">Coordinador ${E(a.coord || '—')}</p>
-    <div class="sn-pills"><span class="pl ${m.st}">${me.SL[m.st]}</span>${v.out ? '<span class="pl b">Fuera hoy</span>' : '<span class="pl ok">Disponible hoy</span>'}</div>
   </div>
 </div>`;
     g('hero').querySelectorAll('input[type=file]').forEach(inp => inp.onchange = () => {
@@ -115,8 +117,8 @@ ${rg ? `<ul class="sn-rg">${rg}</ul>` : '<p class="hint">Sin ausencias registrad
     g('kp').innerHTML = [
       [`Ventas de ${mes}`, f(m.nov), bono ? `Meta bono ${f(bono)} · te faltan ${f(d.faltan)}` : 'Sin meta bono'],
       [`Cuartil · semana ${cu.CW + 1}`, s ? cu.qb(s.q) : '—', s ? `${s.v} de ${s.meta} ventas · ${cu.pc(s.a)}` : 'Sin datos'],
-      [`Ventas de ${me.MP.toLowerCase()}`, f(m.last), m.last != null && m.proj != null ? `${m.proj >= m.last ? '▲' : '▼'} ${f(Math.abs(m.proj - m.last))} vs. proyección` : ''],
-      ['Mi mejor mes', f(m.best), `Prom. de cierre en cuartiles ${cu.pc(d.z.avg)} · ${d.z.q4} mes(es) en Q4`]
+      [`Ventas de ${me.MP.toLowerCase()}`, f(m.last), ''],
+      ['Mi mejor mes', f(m.best), '']
     ].map(([t, b, c]) => `<div><span>${t}</span><b>${b}</b><small>${c}</small></div>`).join('');
 
     g('about').innerHTML = `<h2 class="sn-h">Acerca de mí</h2>
@@ -127,6 +129,7 @@ ${rg ? `<ul class="sn-rg">${rg}</ul>` : '<p class="hint">Sin ausencias registrad
   ${a.coord ? `<li><span>Coordinador</span><b>${E(a.coord)}</b></li>` : ''}
   <li><span>Próxima ausencia</span><b>${v.nr ? E(rangeTxt(v.nr)) : 'Ninguna'}</b></li>
 </ul>
+${lapN(a.lap) ? `<p class="hint sn-lapleg">LAP ${lapN(a.lap)}: ${LAPS[lapN(a.lap)]}.</p>` : ''}
 <h2 class="sn-h" style="margin-top:18px">Logros <small class="sn-cnt">${ganados} de ${L.length}</small></h2>
 <div class="sn-badges">${L.map(([ic, t, ok]) => `<div class="sn-bd ${ok ? 'on' : ''}" title="${E(t)}"><i>${ic}</i><span>${E(t)}</span></div>`).join('')}</div>`;
 

@@ -1,6 +1,7 @@
-nombre,correo,rol,contrasena
-RICO RODILES JANETTE,jricoro@utel.edu.mx,supervisor,
-JUAREZ ZARAGOZA MAYRA DILERY,mjuarezzar@utel.edu.mx,supervisor,
-BARRIENTOS RODRIGUEZ MARCOS RODRIGO,mbarrierod@utel.edu.mx,coordinador,
-CONTRERAS CORREA JOSE DE JESUS,jesus.contreras@utel.edu.mx,gerente,
-ADMINISTRADOR,admin,admin,admin943
+nombre,correo,rol,contrasena,nomina
+RICO RODILES JANETTE,jricoro@utel.edu.mx,supervisor,,
+JUAREZ ZARAGOZA MAYRA DILERY,mjuarezzar@utel.edu.mx,supervisor,,
+BARRIENTOS RODRIGUEZ MARCOS RODRIGO,mbarrierod@utel.edu.mx,coordinador,,
+CONTRERAS CORREA JOSE DE JESUS,jesus.contreras@utel.edu.mx,director,,
+AGUILAR PARRALES DENNYS,daguilpa@utel.edu.mx,gerente,,643
+ADMINISTRADOR,admin,admin,admin943,

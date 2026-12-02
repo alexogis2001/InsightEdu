@@ -1,6 +1,6 @@
 /* Pestañas (hojas) + tema. Cada hoja se dibuja al mostrarse para que Chart.js mida bien. */
 (() => {
-  const views = { perfil: Perfil, cuartiles: Cuartiles, metas: Metas, agentes: Agentes };
+  const views = { perfil: Perfil, cuartiles: Cuartiles, metas: Metas, agentes: Agentes, usuarios: window.Usuarios };
   const tabs = [...document.querySelectorAll('.tabs button')];
   Object.keys(views).forEach(k => { if (window.AUTH && !AUTH.can(k)) delete views[k]; });
   let active = null;

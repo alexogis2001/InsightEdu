@@ -47,15 +47,17 @@
   function entra(u) {
     recorta(u);
     const todo = u.r !== 'a', permitidas = todo ? ['perfil', 'agentes', 'cuartiles', 'metas'] : ['perfil'];
+    if (u.r === 'x') permitidas.push('usuarios');                       // solo el administrador ve Crear usuarios
+    else document.getElementById('v-usuarios')?.remove();
     window.AUTH = { user: u, can: v => permitidas.includes(v), first: 'perfil', logout() { guardar(null); location.reload(); } };
     document.body.classList.remove('locked');
-    const rol = { a: 'Agente', s: 'Supervisor', c: 'Coordinador', g: 'Gerente', x: 'Administrador' }[u.r];
+    const rol = { a: 'Agente', s: 'Supervisor', c: 'Coordinador', g: 'Gerente', d: 'Director', x: 'Administrador' }[u.r];
     document.querySelectorAll('.tabs button').forEach(b => { if (!AUTH.can(b.dataset.view)) b.remove(); });
     const box = document.createElement('div'); box.className = 'usr';
     box.innerHTML = `<span><b>${u.n.split(' ').slice(0, 3).join(' ').toLowerCase().replace(/(^| )\S/g, c => c.toUpperCase())}</b><small>${rol}</small></span><button class="theme" id="out" type="button">Cerrar sesión</button>`;
     const top = document.querySelector('.top'); top.insertBefore(box, document.getElementById('theme'));
     document.getElementById('out').onclick = AUTH.logout;
-    ['core', 'cuartiles', 'metas', 'agentes', 'seguimiento', 'perfil', 'app'].forEach(n => { const s = document.createElement('script'); s.src = `assets/js/${n}.js`; s.async = false; document.body.appendChild(s); });
+    ['core', 'cuartiles', 'metas', 'agentes', 'seguimiento', 'perfil', 'usuarios', 'app'].forEach(n => { const s = document.createElement('script'); s.src = `assets/js/${n}.js`; s.async = false; document.body.appendChild(s); });
   }
   if (user) return entra(user);
 

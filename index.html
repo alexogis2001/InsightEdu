@@ -21,6 +21,7 @@
     <button role="tab" data-view="agentes" aria-selected="false">Agentes activos</button>
     <button role="tab" data-view="cuartiles" aria-selected="false">Cuartiles</button>
     <button role="tab" data-view="metas" aria-selected="false">Metas</button>
+    <button role="tab" data-view="usuarios" aria-selected="false">Crear usuarios</button>
   </nav>
   <button class="theme" id="theme" type="button">Tema: auto</button>
 </div>
@@ -113,6 +114,13 @@
 </section>
 
 <!-- ============ HOJA: METAS ============ -->
+<section id="v-usuarios" hidden>
+<header class="vh"><h1>Crear usuarios</h1><p class="sub">Solo para el administrador. Aquí se preparan las cuentas de gerentes, directores, coordinadores y supervisores.</p></header>
+<div class="us-grid">
+  <div class="pn" id="us-p-form"></div>
+  <div class="pn" id="us-p-list"></div>
+</div>
+</section>
 <section id="v-metas" hidden>
 <header class="vh"><h1>Metas individuales de agentes</h1><p class="sub" id="me-sub"></p></header>
 <div class="flt"><input id="me-q" type="search" placeholder="Buscar por nombre o nómina" aria-label="Buscar agente"><select id="me-sup" aria-label="Supervisor"></select><select id="me-lap" aria-label="LAP"></select>
