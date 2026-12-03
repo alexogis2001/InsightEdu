@@ -65,7 +65,15 @@ window.Perfil = (() => {
   const lapTxt = lap => lapN(lap) ? ` <span class="sn-lapx">· ${LAPS[lapN(lap)]}</span>` : '';
   const rangeTxt = r => r[0] === r[1] ? fd(r[0]) : `${fd(r[0])} al ${fd(r[1])}`;
 
-  function render() {
+  /* llena el selector de agentes; el contador de mensajes nuevos necesita los datos ya cargados */
+  function fillSel() {
+    g('sel').innerHTML = R.map(a => { const n = Seg.unread(a.id); return `<option value="${E(a.id)}">${n ? '● ' + n + ' nuevo(s) · ' : ''}${E(a.name)} · ${E(a.id)}</option>`; }).join('');
+    g('sel').value = S.id;
+  }
+
+  async function render() {
+    await Seg.ready;                       // espera a que lleguen los comentarios del servidor
+    fillSel();
     const a = R.find(x => x.id === S.id); if (!a) { g('hero').innerHTML = '<p class="emp">No hay agentes activos.</p>'; return; }
     try { if (!SOLO) localStorage.setItem('dip-perfil', a.id); } catch (e) { /* sin almacenamiento */ }
     const d = datos(a), { m, s, v, bono } = d, pct = bono ? m.nov / bono : null, mes = me.MA.toLowerCase();
@@ -127,9 +135,8 @@ ${lapN(a.lap) ? `<p class="hint sn-lapleg">LAP ${lapN(a.lap)}: ${LAPS[lapN(a.lap
   }
   function setup() {
     document.querySelectorAll('.sn-tab').forEach(b => b.onclick = () => { const t = document.getElementById(b.dataset.go); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    g('sel').innerHTML = R.map(a => { const n = Seg.unread(a.id); return `<option value="${E(a.id)}">${n ? '● ' + n + ' nuevo(s) · ' : ''}${E(a.name)} · ${E(a.id)}</option>`; }).join('');
     if (SOLO) { g('sel').closest('.flt').hidden = true; g('cab').hidden = true; }   // el agente no ve el encabezado ni el selector
-    g('sel').value = S.id; g('sel').addEventListener('input', e => { S.id = e.target.value; render(); });
+    g('sel').addEventListener('input', e => { S.id = e.target.value; render(); });
   }
   setup();
   return { render };

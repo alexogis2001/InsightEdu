@@ -1,13 +1,30 @@
 /* Seguimiento: recomendaciones manuales de líderes + feedback del agente, con histórico.
-   Se guarda en este navegador (localStorage). Para compartirlo entre personas se necesita un servidor: cambia solo load()/save(). */
+   Se guarda en Google Sheets mediante Apps Script (ver load()/save()). */
 window.Seg = (() => {
   const { E, css, chart } = UI, K = 'dip-seg', U = AUTH.user, LEAD = U.r !== 'a', MS = 'es-MX';
   const AP = ['Meta bono', 'Cuartil', 'Constancia', 'Planeación', 'Asistencia', 'General'];
   const RL = { a: 'Agente', s: 'Supervisor', c: 'Coordinador', g: 'Gerente', d: 'Director', x: 'Admin' };
   let mem = [];
   let apSel = AP[0];                       // apartado elegido en los botones
-  const load = () => { try { return JSON.parse(localStorage.getItem(K)) || mem; } catch (e) { return mem; } };
-  const save = l => { mem = l; try { localStorage.setItem(K, JSON.stringify(l)); } catch (e) { /* sin almacenamiento */ } };
+  const API = 'https://script.google.com/macros/s/AKfycbzmz9B1IvnpCQ1bmmWqCIiWfe_TIpVPbeYAdCI2eI0rNxSIyEwQZDHw-wg9k10Uv5m-Iw/exec';
+  const TOKEN = 'admin943';
+  let cargado = false;                     // solo se guarda si la carga inicial funcionó
+  const ready = fetch(`${API}?k=${encodeURIComponent(K)}&t=${TOKEN}`)
+    .then(r => r.json())
+    .then(j => {
+      if (j.error) throw new Error(j.error);
+      if (j.v) mem = JSON.parse(j.v);
+      cargado = true;
+    })
+    .catch(() => alert('No se pudieron cargar los comentarios. Revisa tu conexión o la clave.'));
+  const load = () => mem;
+  const save = l => {
+    if (!cargado) return;                  // evita borrar datos del servidor si la carga falló
+    mem = l;
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ t: TOKEN, k: K, v: JSON.stringify(l) }) })
+      .catch(() => alert('No se pudo guardar el comentario. Revisa tu conexión.'));
+  };
   const of = id => load().filter(r => r.ag === id).sort((a, b) => b.ts - a.ts);
   const unread = id => of(id).filter(r => r.de.u !== U.u && !(r.v || {})[U.u]).length;
   const fd = t => new Date(t).toLocaleDateString(MS, { day: 'numeric', month: 'short', year: 'numeric' });
@@ -32,5 +49,5 @@ window.Seg = (() => {
     chart('pf-c4', { type: 'line', data: { labels: P.map(r => fd(r.ts)), datasets: [{ label: 'Avance de meta bono (%)', data: P.map(r => Math.round(r.snap.p * 100)), borderColor: css('--pri'), backgroundColor: css('--pri') + '33', fill: true, tension: .3, pointRadius: 6, pointBackgroundColor: P.map(r => r.tipo === 'reco' ? css('--pri') : '#e8a33d') }] },
       options: { plugins: { legend: { display: false }, tooltip: { callbacks: { afterLabel: i => P[i.dataIndex].ap + ': ' + P[i.dataIndex].txt.slice(0, 60) } } }, scales: { y: { beginAtZero: true, ticks: { callback: v => v + '%' } } } } });
   }
-  return { render, unread };
+  return { render, unread, ready };
 })();
