@@ -171,3 +171,17 @@
 .us-t th,.us-t td{padding:8px 6px}
 .us-t th:last-child,.us-t td:last-child{padding-right:0}
 .us-fh+.hint{margin:8px 0 10px}
+
+/* Portada fija para todos (misma imagen) */
+.sn-cover{background:url(../img/portada.png) center/cover no-repeat #2B55E6}
+/* Crear usuarios: filtros, estados y cambios pendientes */
+.us-fl{display:flex;gap:8px;flex-wrap:wrap}
+.us-fl input{min-width:240px}
+.us-off td{opacity:.6}
+.us-acc{white-space:normal;min-width:250px}
+.us-acc .theme{margin:2px 4px 2px 0}
+.us-bts{display:flex;gap:8px;flex-wrap:wrap}
+.us-pl{margin:6px 0 10px;padding-left:18px;display:grid;gap:4px;font-size:13px}
+.us-form input[readonly]{opacity:.8}
+.us-grid{grid-template-columns:minmax(0,1fr)}
+.us-t td,.us-t th{white-space:nowrap}.us-t td:first-child{white-space:normal;min-width:200px}

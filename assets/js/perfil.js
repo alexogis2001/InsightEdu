@@ -65,37 +65,13 @@ window.Perfil = (() => {
   const lapTxt = lap => lapN(lap) ? ` <span class="sn-lapx">· ${LAPS[lapN(lap)]}</span>` : '';
   const rangeTxt = r => r[0] === r[1] ? fd(r[0]) : `${fd(r[0])} al ${fd(r[1])}`;
 
-  function vacHTML(v) {
-    const T = DATA_VACACIONES, ref = new Date().toISOString().slice(0, 10);
-    const pe = T.periodos.map(p => ({ e: p.etq, n: p.meses.reduce((s, m) => s + (v.byM[m - 1] || 0), 0) }));
-    const mx = Math.max(1, ...pe.map(p => p.n));
-    const tip = Object.entries(v.byT).filter(([, n]) => n > 0).map(([k, n]) => `<span class="sn-tip"><b>${n}</b> ${E(T.tipos[k] || (k === 'SIN' ? 'Sin clasificar' : k))}</span>`).join('') || '<span class="hint">Sin tipos registrados</span>';
-    const est = r => r[1] < ref ? ['Tomada', 'ok'] : r[0] > ref ? ['Por venir', 'b'] : ['En curso', 'r'];
-    const rg = (v.rg || []).map(r => { const [t, c] = est(r); return `<li><span>${E(rangeTxt(r))}</span><span class="pl ${c}">${t}</span></li>`; }).join('');
-    return `<div class="sn-vs">
-  <div><span>Días marcados ${T.anio}</span><b>${v.total}</b></div>
-  <div><span>Ya tomados</span><b>${v.done}</b></div>
-  <div><span>Por venir</span><b>${v.up}</b></div>
-  <div><span>No autorizados</span><b>${v.byT.NOA || 0}</b></div>
-</div>
-<h3>Días por periodo</h3>
-<div class="sn-bars">${pe.map(p => `<div><span>${E(p.e)}</span><i><u style="width:${p.n / mx * 100}%"></u></i><b>${p.n}</b></div>`).join('')}</div>
-<h3>Tipos de ausencia</h3>
-<div class="sn-tips">${tip}</div>
-<h3>Periodos de ausencia</h3>
-${rg ? `<ul class="sn-rg">${rg}</ul>` : '<p class="hint">Sin ausencias registradas.</p>'}`;
-  }
-
   function render() {
     const a = R.find(x => x.id === S.id); if (!a) { g('hero').innerHTML = '<p class="emp">No hay agentes activos.</p>'; return; }
     try { if (!SOLO) localStorage.setItem('dip-perfil', a.id); } catch (e) { /* sin almacenamiento */ }
     const d = datos(a), { m, s, v, bono } = d, pct = bono ? m.nov / bono : null, mes = me.MA.toLowerCase();
     const L = logros(d), ganados = L.filter(x => x[2]).length, im = IMG(a.id);
 
-    g('hero').innerHTML = `<div class="sn-cover" style="${im.c ? `background-image:url(${im.c})` : ''}">
-  <label class="sn-edit sn-edit-c">📷 Cambiar portada<input type="file" accept="image/*" data-img="c" hidden></label>
-  ${im.c ? '<button type="button" class="sn-x" data-rm="c" title="Quitar portada">✕ Quitar</button>' : ''}
-</div>
+    g('hero').innerHTML = `<div class="sn-cover"></div>
 <div class="sn-hd">
   <div class="sn-av" style="background:${avColor(a.id)}${im.p ? `;background-image:url(${im.p})` : ''}">
     ${im.p ? '' : E(iniciales(a.name))}
@@ -110,12 +86,11 @@ ${rg ? `<ul class="sn-rg">${rg}</ul>` : '<p class="hint">Sin ausencias registrad
 </div>`;
     g('hero').querySelectorAll('input[type=file]').forEach(inp => inp.onchange = () => {
       const fl = inp.files[0]; if (!fl) return;
-      leerImg(fl, inp.dataset.img === 'c' ? 1400 : 600, url => { const o = IMG(a.id); o[inp.dataset.img] = url; setImg(a.id, o); render(); });
+      leerImg(fl, 600, url => { const o = IMG(a.id); o[inp.dataset.img] = url; setImg(a.id, o); render(); });
     });
-    g('hero').querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const o = IMG(a.id); delete o[b.dataset.rm]; setImg(a.id, o); render(); });
 
     g('kp').innerHTML = [
-      [`Ventas de ${mes}`, f(m.nov), bono ? `Meta bono ${f(bono)} · te faltan ${f(d.faltan)}` : 'Sin meta bono'],
+      [`Ventas de ${mes}`, f(m.nov), ''],
       [`Cuartil · semana ${cu.CW + 1}`, s ? cu.qb(s.q) : '—', s ? `${s.v} de ${s.meta} ventas · ${cu.pc(s.a)}` : 'Sin datos'],
       [`Ventas de ${me.MP.toLowerCase()}`, f(m.last), ''],
       ['Mi mejor mes', f(m.best), '']
@@ -150,7 +125,6 @@ ${lapN(a.lap) ? `<p class="hint sn-lapleg">LAP ${lapN(a.lap)}: ${LAPS[lapN(a.lap
     g('ref').innerHTML = [`¿Qué hice distinto en ${m.bi != null && me.LB && me.LB[m.bi] ? String(me.LB[m.bi]).toLowerCase() : 'mi mejor mes'}, cuando tuve mi mejor resultado (${f(m.best)})? ¿Puedo repetirlo?`,
       'De mis ventas de la semana, ¿cuáles vinieron de seguimiento y cuáles de prospectos nuevos? ¿Dónde pierdo más oportunidades?',
       '¿Qué acción concreta haré esta semana para vender más de lo que llevo hasta hoy? ¿A quién le doy seguimiento primero?'].map(x => `<li>${E(x)}</li>`).join('');
-    g('vac').innerHTML = vacHTML(v);
 
     AG.ficha(a.id, g('ficha'));   // la misma ficha de Agentes activos, dentro de la página
   }

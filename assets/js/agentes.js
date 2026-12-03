@@ -177,8 +177,8 @@ window.Agentes = (() => {
 <div class="sec"><h3>Vacaciones ${V.anio}</h3><div class="chips">${kv('Días marcados', v.total)}${kv('Ya tomados (a la fecha)', v.done)}${kv('Por venir', v.up)}${kv('Solicitados según archivo', v.req)}${kv('Rangos de ausencia', v.rg.length)}</div>
 <p style="margin:0 0 8px">${tipos}</p>${legend()}<div class="yr">${[...Array(12)].map((_, i) => miniMonth(a, i)).join('')}</div>
 <h3>Rangos</h3><div class="rg">${v.rg.map(r => `<span>${rangeTxt(r)}${r[0] === r[1] ? '' : ` · ${Math.round((dt(r[1]) - dt(r[0])) / 864e5) + 1} d`}</span>`).join('') || '<span style="color:var(--mut)">Sin registros</span>'}</div>
-<h3>Detalle por periodo del archivo</h3><div class="tw"><table><thead><tr><th>Periodo</th><th>Proyecto</th><th>Supervisor</th><th>Coordinador</th><th class="n">Solicitados</th><th class="n">Marcados</th></tr></thead><tbody>${hist || '<tr><td class="emp" colspan="6">Sin registro en los archivos de vacaciones.</td></tr>'}</tbody></table></div>
-<p class="hint">“Solicitados” es la columna del archivo y no siempre coincide con los días marcados. El tipo (autorizada, no autorizada…) solo se conoce cuando el resumen del supervisor lo hace inequívoco.</p></div>`;
+${en ? '' : `<h3>Detalle por periodo del archivo</h3><div class="tw"><table><thead><tr><th>Periodo</th><th>Proyecto</th><th>Supervisor</th><th>Coordinador</th><th class="n">Solicitados</th><th class="n">Marcados</th></tr></thead><tbody>${hist || '<tr><td class="emp" colspan="6">Sin registro en los archivos de vacaciones.</td></tr>'}</tbody></table></div>
+<p class="hint">“Solicitados” es la columna del archivo y no siempre coincide con los días marcados. El tipo (autorizada, no autorizada…) solo se conoce cuando el resumen del supervisor lo hace inequívoco.</p>`}</div>`;
     if (!en) { g('x').onclick = () => d.close(); d.showModal(); }
     cu.trendChart('ag-c2', z.ss); me.histChart('ag-c3', m);
   }

@@ -32,7 +32,7 @@
   let mem = null;
   const leer = () => { try { return JSON.parse(sessionStorage.getItem(KEY)); } catch (e) { return mem; } };
   const guardar = v => { mem = v; try { v ? sessionStorage.setItem(KEY, JSON.stringify(v)) : sessionStorage.removeItem(KEY); } catch (e) { /* sin almacenamiento */ } };
-  const se = leer(), user = se && Date.now() - se.t < HORAS * 36e5 ? US.u.find(x => x.u === se.u) : null;
+  const se = leer(), user = se && Date.now() - se.t < HORAS * 36e5 ? US.u.find(x => x.u === se.u && !x.b) : null;
 
   function recorta(u) {
     if (u.r !== 'a' && u.r !== 's') return;   // coordinador, gerente y admin ven todo
@@ -87,6 +87,7 @@
     $('lg-go').disabled = true; $('lg-go').textContent = 'Verificando…';
     setTimeout(() => {   // deja pintar el botón antes del cálculo
       const u = US.u.find(x => x.u === mail);
+      if (u && u.b) { $('lg-go').disabled = false; $('lg-go').textContent = 'Ingresar'; return err('Esta cuenta está dada de baja. Pide a tu administrador que la reactive.'); }
       if (u && cifra(u.s, pw) === u.h) { guardar({ u: u.u, t: Date.now() }); location.reload(); return; }
       fallos++; if (fallos >= 5) { fallos = 0; hasta = Date.now() + 30000; }
       err(Date.now() < hasta ? 'Demasiados intentos. Espera 30 s.' : 'Correo o contraseña incorrectos.');

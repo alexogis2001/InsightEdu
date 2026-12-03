@@ -60,5 +60,6 @@ Si el programa se detiene, **no modifica** el paso que falló: lo anterior sigue
 ## Acceso (login)
 - Usuario = correo; contraseña = nombre + primer apellido + 3 números (ver `source/usuarios/LEEME.txt`). Agentes: salen solos de Metas. Supervisores y coordinador: `source/usuarios/PERSONAL.csv`.
 - Agente → solo Mi perfil con sus datos · Supervisor → todas las hojas, solo su equipo (se une por el campo Supervisor de Metas) · Coordinador → todo.
-- `ACTUALIZAR_DATOS` crea los accesos de agentes nuevos y conserva las contraseñas existentes. `source/usuarios/CREDENCIALES.csv` tiene las contraseñas en claro: no lo publiques.
+- `ACTUALIZAR_DATOS` crea los accesos de agentes nuevos y conserva las contraseñas existentes.
+- Altas, cambios, bajas y contraseñas: hazlos en la pestaña **Crear usuarios** (solo administrador). La página genera las líneas para `source/usuarios/PERSONAL.csv`; pégalas ahí, guarda y corre `ACTUALIZAR_DATOS`. Una cuenta dada de baja (`activo = no`) no puede entrar, pero no se borra. `source/usuarios/CREDENCIALES.csv` tiene las contraseñas en claro: no lo publiques.
 - Límite importante: este login funciona en el navegador. Los archivos `data/*.js` siguen siendo legibles por quien tenga acceso al sitio. Para protección real, publica el sitio detrás de un acceso del servidor (por ejemplo Cloudflare Access o la contraseña de tu hosting) o pasa los datos a un backend.
