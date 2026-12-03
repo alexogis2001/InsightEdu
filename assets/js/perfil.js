@@ -79,9 +79,6 @@ window.Perfil = (() => {
   </div>
   <div class="sn-who">
     <h2>${E(a.name)}</h2>
-    <p class="sn-role">${E(a.lap || '—')}${lapTxt(a.lap)}</p>
-    <p class="sn-role">Equipo ${E(a.sup || '—')}</p>
-    <p class="sn-role">Coordinador ${E(a.coord || '—')}</p>
   </div>
 </div>`;
     g('hero').querySelectorAll('input[type=file]').forEach(inp => inp.onchange = () => {
@@ -91,7 +88,7 @@ window.Perfil = (() => {
 
     g('kp').innerHTML = [
       [`Ventas de ${mes}`, f(m.nov), ''],
-      [`Cuartil · semana ${cu.CW + 1}`, s ? cu.qb(s.q) : '—', s ? `${s.v} de ${s.meta} ventas · ${cu.pc(s.a)}` : 'Sin datos'],
+      [`Cuartil · semana ${cu.CW + 1}`, s ? cu.qb(s.q) : '—', s ? '' : 'Sin datos'],
       [`Ventas de ${me.MP.toLowerCase()}`, f(m.last), ''],
       ['Mi mejor mes', f(m.best), '']
     ].map(([t, b, c]) => `<div><span>${t}</span><b>${b}</b><small>${c}</small></div>`).join('');

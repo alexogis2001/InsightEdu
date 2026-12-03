@@ -7,6 +7,7 @@ window.Usuarios = (() => {
   if (!window.AUTH || !AUTH.can('usuarios')) return { render() {} };
   const { E } = UI;
   const g = id => document.getElementById('us-' + id);
+  const ROLES_ALTA = [['agente', 'Agente'], ['supervisor', 'Supervisor'], ['coordinador', 'Coordinador'], ['gerente', 'Gerente'], ['director', 'Director'], ['admin', 'Administrador']];
   const ROLES = [['supervisor', 'Supervisor'], ['coordinador', 'Coordinador'], ['gerente', 'Gerente'], ['director', 'Director'], ['admin', 'Administrador']];
   const LETRA = { agente: 'a', supervisor: 's', coordinador: 'c', gerente: 'g', director: 'd', admin: 'x' };   // rol del CSV -> letra del sistema
   const ROLCSV = { a: 'agente', s: 'supervisor', c: 'coordinador', g: 'gerente', d: 'director', x: 'admin' };
@@ -31,7 +32,7 @@ window.Usuarios = (() => {
   const base0 = u => ({ k: 'u:' + u.u, ant: u.u, nuevo: false, n: u.n, c: u.u, r: u.r === 'a' ? 'agente' : ROLCSV[u.r], nom: u.id || '', act: !u.b, pw: '' });
   const vista = u => Object.assign(base0(u), pendDe('u:' + u.u) || {});
   const todas = () => DATA_USUARIOS.u.map(vista).concat(pend.filter(p => p.nuevo));
-  const fila = p => p.r === 'agente'
+  const fila = p => p.r === 'agente' && !p.nuevo
     ? linea('', '', 'agente', p.pw || '', p.nom || '', p.act ? 'si' : 'no')
     : linea(p.n, p.c, p.r, p.pw || '', p.nom || '', p.act ? 'si' : 'no');
   function cambios(p) {
@@ -80,7 +81,7 @@ window.Usuarios = (() => {
   <input id="us-q" type="search" placeholder="Buscar nombre, correo o nómina"></div></div>
 <p class="hint" id="us-cnt"></p>
 <div class="tw"><table class="us-t"><thead><tr><th>Nombre</th><th>Correo</th><th>Rol</th><th class="n">Nómina</th><th>Estado</th><th></th></tr></thead><tbody id="us-tb"></tbody></table></div>
-<p class="hint">Los agentes vienen de Metas: su nombre, correo y nómina se cambian allá. Aquí puedes darlos de baja o cambiarles la contraseña. Dar de baja no borra la cuenta: se puede reactivar.</p>`;
+<p class="hint">Los agentes existentes vienen de Metas: su nombre, correo y nómina se cambian allá. Aquí puedes darlos de baja o cambiarles la contraseña. Para un agente nuevo elige Agente en Rol. Dar de baja no borra la cuenta: se puede reactivar.</p>`;
     g('q').oninput = pintaTabla;
     g('rol').onchange = pintaTabla;
     g('tb').onclick = e => {
@@ -111,6 +112,7 @@ window.Usuarios = (() => {
 <div id="us-out"></div>`;
     g('n').addEventListener('change', () => { if (modo === 'crear' && base(g('n').value)) g('p').value = nueva(g('n').value); });
     g('gen').onclick = () => { pwNueva = nueva(modo === 'crear' ? g('n').value : actual.n); g('p').value = pwNueva; };
+    g('r').onchange = () => { g('nom').placeholder = g('r').value === 'agente' ? 'obligatoria para agentes' : 'opcional'; };
     g('cancel').onclick = () => abreCrear();
     g('form').onsubmit = e => { e.preventDefault(); guardar(); };
     g('out').onclick = e => {
@@ -126,9 +128,9 @@ window.Usuarios = (() => {
   function abreCrear() {
     modo = 'crear'; actual = null; pwNueva = '';
     g('ft').textContent = 'Dar de alta a un usuario';
-    g('fh').textContent = 'Escribe el nombre como viene en Metas (APELLIDO1 APELLIDO2 NOMBRE). La contraseña se propone sola; puedes generar otra. Los agentes no se dan de alta aquí: salen de Metas.';
-    llenaRoles(ROLES);
-    g('n').value = ''; g('c').value = ''; g('r').value = 'supervisor'; g('nom').value = ''; g('act').value = 'si';
+    g('fh').textContent = 'Escribe el nombre como viene en Metas (APELLIDO1 APELLIDO2 NOMBRE). La contraseña se propone sola; puedes generar otra. Para un agente la nómina es obligatoria y, para que vea sus datos, también debe estar en Metas.';
+    llenaRoles(ROLES_ALTA);
+    g('n').value = ''; g('c').value = ''; g('r').value = 'agente'; g('nom').value = ''; g('act').value = 'si'; g('nom').placeholder = 'obligatoria para agentes';
     ['n', 'c', 'r', 'nom', 'act'].forEach(k => { g(k).disabled = false; g(k).readOnly = false; });
     g('p').value = ''; g('p').placeholder = ''; g('gen').hidden = false;
     g('go').textContent = 'Preparar alta'; g('cancel').hidden = true; aviso('');
@@ -162,6 +164,8 @@ window.Usuarios = (() => {
     const act = g('act').value === 'si';
     if (n.split(' ').length < 2) return aviso('Escribe nombre y apellidos (ej. JUAREZ MARTINEZ PAOLA).');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) return aviso('Escribe un correo válido.');
+    if (r === 'agente' && !nom) return aviso('Para un agente escribe su nómina.');
+    if (r === 'agente' && (!edita || actual.nuevo) && DATA_USUARIOS.u.some(u => u.r === 'a' && String(u.id) === nom)) return aviso('Esa nómina ya tiene acceso. Búscala en la lista y edítala.');
     const origen = edita && !actual.nuevo ? actual.ant : null;   // correo con el que existe hoy
     if (DATA_USUARIOS.u.some(u => u.u === c && u.u !== origen)) return aviso('Ese correo ya tiene acceso. Búscalo en la lista y edítalo.');
     const k = edita ? actual.k : 'n:' + c;

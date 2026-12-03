@@ -185,3 +185,6 @@
 .us-form input[readonly]{opacity:.8}
 .us-grid{grid-template-columns:minmax(0,1fr)}
 .us-t td,.us-t th{white-space:nowrap}.us-t td:first-child{white-space:normal;min-width:200px}
+
+/* Portada completa: se ve entera (cara incluida), sin recortar y sin ampliarla más de su tamaño real (1821 px) */
+.sn-top .sn-cover{height:auto;aspect-ratio:1821/696;max-height:696px;background:url(../img/portada.png) center/contain no-repeat #00B204;image-rendering:auto}

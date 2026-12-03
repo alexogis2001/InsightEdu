@@ -6,6 +6,7 @@ PERSONAL.csv (columnas): nombre, correo, rol, contrasena, nomina, activo
 - contrasena: si se llena, esa es la contraseña (se usa al dar de alta o cambiarla).
 - activo: si / no. "no" = dado de baja: no puede entrar (la cuenta sigue existiendo para reactivarla).
 - Agentes: se identifican por nomina (sus nombre y correo vienen de Metas). Solo se usan activo y contrasena.
+  Un agente que aún no está en Metas se da de alta llenando nombre, correo y nomina.
 """
 import csv, hashlib, json, os, secrets, sys, unicodedata
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -60,7 +61,15 @@ def main(rep, cfg):
         if r0.startswith('agen'):
             nom = (f.get('nomina') or '').strip()
             if nom not in nominas:
-                rep.aviso('PERSONAL.csv: no encuentro al agente con nómina "%s" en Metas; se ignora su fila.' % nom); continue
+                nombre, correo = (f.get('nombre') or '').strip(), (f.get('correo') or '').strip().lower()
+                if nom and nombre and correo:   # agente nuevo dado de alta desde Crear usuarios
+                    nuevo = [correo, nombre, 'a', {'id': nom}, activo_de(f.get('activo'))]
+                    gente.append(nuevo); nominas[nom] = nuevo
+                    if pw: fijas[correo] = pw
+                    rep.aviso('Usuarios: el agente %s (nómina %s) tiene acceso, pero aún no está en Metas; verá sus datos cuando lo agregues al archivo.' % (nombre, nom))
+                else:
+                    rep.aviso('PERSONAL.csv: no encuentro al agente con nómina "%s" en Metas; se ignora su fila.' % nom)
+                continue
             ag = nominas[nom]
             ag[4] = activo_de(f.get('activo'))
             if pw: fijas[ag[0]] = pw
