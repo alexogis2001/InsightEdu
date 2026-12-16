@@ -1,0 +1,6 @@
+{
+  "_nota": "IDs y pestañas (gid) de Google Sheets. El gid es el número que aparece al final de la URL (#gid=...). Para vacaciones, archivo es el nombre fijo con el que se guarda (bórralo para que se detecte el bimestre solo). Si cambias de pestaña (p. ej. cuartiles de un mes nuevo), solo cambia el gid aquí.",
+  "metas":      { "id": "1KSuhzPEEOQAKVFrkrZr3z_zu1-wY1xx2rlFXKkXmtKU", "gid": "1268557049" },
+  "cuartiles":  { "id": "194QdreoqWbErr7aVKa19f0Y5MMRRj7CXt-ayr333Te4", "gid": "333388890" },
+  "vacaciones": { "id": "17_jnW4-DLvp81tLDnb98GpUMy8LJr_TCufM0ty0jntw", "gid": "673197875", "archivo": "VACACIONES_06_NOV-DIC.csv" }
+}

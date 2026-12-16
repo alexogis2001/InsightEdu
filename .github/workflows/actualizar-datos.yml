@@ -1,0 +1,58 @@
+name: Actualizar datos (cada hora)
+
+on:
+  schedule:
+    - cron: '0 * * * *'      # cada hora en punto (UTC)
+  workflow_dispatch:          # botón "Run workflow" para correrlo a mano
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-datos
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    env:
+      TZ: America/Mexico_City
+      PYTHONDONTWRITEBYTECODE: '1'   # evita modificar los .pyc que están en el repo
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Descargar CSV desde Google Sheets
+        id: dl
+        continue-on-error: true
+        run: python3 scripts/descargar_csv.py
+
+      - name: ¿Cambiaron los CSV?
+        id: cambios
+        run: |
+          if [ -n "$(git status --porcelain -- source/metas source/cuartiles source/vacaciones)" ]; then
+            echo "hay=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "hay=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Regenerar datos del sitio
+        if: steps.cambios.outputs.hay == 'true'
+        run: python3 scripts/actualizar.py
+
+      - name: Guardar cambios en el repo
+        if: steps.cambios.outputs.hay == 'true'
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A source data
+          git commit -m "Actualización automática de datos $(date +'%Y-%m-%d %H:%M')" || exit 0
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push
+
+      - name: Fallar si alguna descarga falló
+        if: steps.dl.outcome == 'failure'
+        run: exit 1
